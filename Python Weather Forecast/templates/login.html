@@ -1,0 +1,77 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <button class="register-button"><a href="{{ url_for('register') }}">Register</a></button>
+        </nav>
+    </header>
+    <main>
+        <h1>Login</h1>
+        <form method="post">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            <br>
+            <button type="submit">Login</button>
+        </form>
+        <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+    </main>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Login</title>
+    <link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <button class="register-button"><a href="{{ url_for('register') }}">Register</a></button>
+        </nav>
+    </header>
+    <main>
+        <h1>Welcome to WeatherApp</h1>
+        <form method="post">
+            <h2>Login</h2>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+    </main>
+
+    <!-- Decorative Clouds -->
+    <!-- Clouds with added fluffy parts -->
+    <div class="cloud small">
+        <div class="fluff fluff-one"></div>
+        <div class="fluff fluff-two"></div>
+        <div class="fluff fluff-three"></div>
+        <div class="fluff fluff-four"></div>
+        <div class="fluff fluff-five"></div>
+    </div>
+    <div class="cloud large">
+        <div class="fluff fluff-one"></div>
+        <div class="fluff fluff-two"></div>
+        <div class="fluff fluff-three"></div>
+        <div class="fluff fluff-four"></div>
+        <div class="fluff fluff-five"></div>
+    </div>
+
+</body>
+</html>

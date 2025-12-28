@@ -1,0 +1,185 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-image: url('/static/cloud_image.png');
+    margin: 0;
+    padding: 0;
+    transition: background-image 0.5s ease-in-out;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body.clear {
+    background-image: url('/static/sunny.gif');
+}
+
+body.rain {
+    background-image: url('/static/rainy.gif');
+}
+
+body.clouds {
+    background-image: url('/static/cloudy.gif');
+}
+
+body.snow {
+    background-image: url('/static/snowy.gif');
+}
+
+/* Gradient Headings */
+h1 {
+    margin: 15px 0;
+    padding: 5px;
+    font-size: 2rem;
+    background: linear-gradient(to right, #ff6b6b, #ffca28);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+h2 {
+    margin-bottom: 10px;
+    padding: 5px;
+    font-size: 2rem;
+    background: linear-gradient(to right, #36d1dc, #5b86e5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Container Styles */
+.container {
+    max-width: 900px;
+    height: 670px;
+    margin: 15px auto;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.username {
+    background: linear-gradient(to right, #ff6b6b, #ffca28);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* Positioning the logout section in the top-right corner */
+.logout-section {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+}
+
+/* Styling for the logout button */
+.logout-section .logout-button {
+    background-color: black;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.favorite-button {
+    display: flex;
+    align-items: first baseline;
+    justify-content: space-between;
+    margin: auto 133px;
+}
+a {
+    text-decoration: none;
+    color: white;
+}
+/* Input and Button Styling */
+input[type="text"] {
+    padding: 10px;
+    width: 60%;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 15px;
+    background: linear-gradient(to right, #36d1dc, #5b86e5);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    transition: background 0.5s ease, transform 0.5s ease;
+}
+
+button:hover {
+    background: linear-gradient(to right, #2bb0ba, #4e75c9);
+    transform: scale(1.05);
+}
+
+/* Forecast Container */
+.forecast-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.forecast-item {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    margin: 8px;
+    flex-basis: 30%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    color: white;
+}
+
+/* Date and Icon Styling */
+.forecast-item p {
+    margin: 5px 0;
+}
+
+.forecast-item .date {
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+img {
+    width: 30px;
+    height: 30px;
+    margin-top: 5px;
+}
+
+/* Live Clock Styling */
+#liveClock {
+    font-size: 2rem;
+    font-weight: bold;
+    background: linear-gradient(to right, #f7971e, #ffd200);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    text-align: center;
+    margin-bottom: 12px;
+}

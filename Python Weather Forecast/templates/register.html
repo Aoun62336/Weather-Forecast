@@ -1,0 +1,90 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="/static/register.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{{ url_for('login') }}">Login</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Register</h1>
+        <form method="post">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+            <br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            <br>
+            <label for="confirm_password">Confirm Password:</label>
+            <input type="password" id="confirm_password" name="confirm_password" required>
+            <br>
+            <button type="submit">Register</button>
+        </form>
+        <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+    </main>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="/static/register.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <button class="register-button"><a href="{{ url_for('login') }}">Login</a></button>
+        </nav>
+    </header>
+    <main>
+        <h1>Welcome to WeatherApp</h1>
+        <form method="post">
+            <h2>Register</h2>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+            <br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            <br>
+            <label for="confirm_password">Confirm Password:</label>
+            <input type="password" id="confirm_password" name="confirm_password" required>
+            <br>
+            <button type="submit">Register</button>
+        </form>
+        <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+    </main>
+
+    <!-- Decorative Clouds -->
+    <div class="cloud small">
+        <div class="fluff fluff-one"></div>
+        <div class="fluff fluff-two"></div>
+        <div class="fluff fluff-three"></div>
+        <div class="fluff fluff-four"></div>
+        <div class="fluff fluff-five"></div>
+    </div>
+    <div class="cloud large">
+        <div class="fluff fluff-one"></div>
+        <div class="fluff fluff-two"></div>
+        <div class="fluff fluff-three"></div>
+        <div class="fluff fluff-four"></div>
+        <div class="fluff fluff-five"></div>
+    </div>
+
+</body>
+</html>

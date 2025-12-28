@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+    <link rel="stylesheet" href="/static/index.css">
+</head>
+<body class="{{ main_weather | lower}}">
+    <div class="container">
+        <!-- Logout Button Section -->
+        {% if session.get('username') %}
+        <p class="username">Welcome, {{ session.get('username') | upper }}!</p>
+        <div class="logout-section">
+            <form action="{{ url_for('logout') }}" method="post">
+                <button class="logout-button" type="submit">Logout</button> <!-- Logout button -->
+            </form>
+        </div>
+        {% else %}
+        <div class="auth-links">
+            <a href="{{ url_for('login') }}">Login</a> | <a href="{{ url_for('register') }}">Register</a>
+        </div>
+        {% endif %}
+        
+        <h1>Weather Forecast</h1>
+ 
+        <form method="post">
+            <input type="text" name="city" placeholder="Enter City Name" required>
+            <button type="submit">Submit</button>
+        </form>
+        
+        {% if city %}
+        <div class="favorite-button">
+            <form method="post" action="/add_favorite">
+                <input type="hidden" name="city" value="{{ city }}">
+                <button type="submit">Add to Favorites</button>
+            </form>
+            {% endif %}
+            <br>
+            <button><a href="{{ url_for('favorites') }}">View Favorite Cities</a></button>
+        </div>
+
+        {% if weather %}
+        <h2>{{ city | upper }}</h2>
+        <div id="liveClock" style="font-size: 1.5rem; font-weight: bold; margin-bottom: 20px;"></div>
+
+        <div class="forecast-container">
+            {% for item in weather.list %}
+            <div class="forecast-item">
+                <p><strong>Date:</strong> {{ item.dt_txt }}</p>
+                <p><strong>Temperature:</strong> {{ item.main.temp }} &deg;C</p>
+                <p><strong>Weather:</strong> {{ item.weather[0].description }}</p>
+                <p><strong>Humidity:</strong> {{ item.main.humidity }}%</p>
+                <img src="https://openweathermap.org/img/wn/{{ item.weather[0].icon }}@2x.png" alt="{{ item.weather[0].description }}">
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Live clock function
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+            const timeString = `${hours}:${minutes}:${seconds}`;
+            document.getElementById('liveClock').textContent = timeString;
+        }
+
+        // Update the clock every second
+        setInterval(updateClock, 1000);
+
+        // Initialize clock immediately on page load
+        updateClock();
+    </script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-image: url('/static/cloud_image.png');
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative; /* Clouds will stay relative to the viewport */
+    background-size: cover;
+}
+
+/* Main content stays on top of clouds */
+main {
+    text-align: center;
+    color: #333;
+    position: relative; /* Ensures the main content stays on top of the clouds */
+    z-index: 2;  /* Higher z-index to stay above clouds */
+}
+
+/* Header */
+header nav {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+header .register-button a {
+    background-color: #005f99;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    transition: background 0.5s ease, transform 0.5s ease;
+    width: 100%;
+}
+
+header .register-button a:hover {
+    background-color: #134f87;
+    transform: scale(1.05);
+}
+
+main h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #005f99;
+}
+
+form {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    padding: 20px 30px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    display: inline-block;
+    width: 90%;
+    max-width: 400px;
+    z-index: 99;
+}
+
+h2 {
+    color: #005f99;
+    margin-bottom: 15px;
+}
+
+label {
+    font-size: 1rem;
+    color: #005f99;
+    display: flex;
+    align-items: start;
+}
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    color: #005f99;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+button {
+    background-color: #005f99;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    transition: background 0.5s ease, transform 0.5s ease;
+    width: 100%;
+}
+
+button:hover {
+    background: linear-gradient(to right, #3453a2, #1146b8);
+    transform: scale(1.05);
+}
+
+p {
+    margin-top: 15px;
+}
+
+p a {
+    color: #005f99;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+p a:hover {
+    text-decoration: underline;
+}
+
+/* Cloud class with z-index set to make them go to the back */
+.cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    z-index: 1; /* Clouds will stay below main content */
+}
+
+/* Small Cloud */
+.cloud.small {
+    width: 100px;
+    height: 60px;
+    top: 10%;
+    left: -120px; /* Start off-screen */
+    animation: move-small-cloud 20s linear infinite;
+}
+
+/* Large Cloud */
+.cloud.large {
+    width: 200px;
+    height: 120px;
+    top: 40%;
+    left: 100%; /* Start off-screen */
+    animation: move-large-cloud 30s linear infinite;
+}
+
+
+.cloud .fluff {
+    z-index: -1; /* Ensure fluffy parts are behind the cloud */
+}
+
+/* Fluffy Cloud Parts */
+.cloud::before,
+.cloud::after,
+.cloud .fluff {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    z-index: -1; /* Ensure it's behind the cloud */
+}
+
+/* Fluffy Parts for Small Cloud */
+.cloud.small::before {
+    width: 60px;
+    height: 40px;
+    top: -20px;
+    left: 10px;
+}
+
+.cloud.small::after {
+    width: 70px;
+    height: 50px;
+    top: 10px;
+    left: 50px;
+}
+
+/* Fluffy Parts for Small Cloud */
+.cloud.small .fluff-one {
+    width: 60px;
+    height: 40px;
+    top: -15px;
+    left: 50px;
+}
+
+.cloud.small .fluff-two {
+    width: 50px;
+    height: 30px;
+    top: 30px;
+    left: 20px;
+}
+
+.cloud.small .fluff-three {
+    width: 40px;
+    height: 25px;
+    top: -10px;
+    left: 70px;
+}
+
+.cloud.small .fluff-four {
+    width: 55px;
+    height: 35px;
+    top: -10px;
+    left: 30px;
+}
+
+.cloud.small .fluff-five {
+    width: 45px;
+    height: 28px;
+    top: 25px;
+    left: 60px;
+}
+
+/* Fluffy Parts for Large Cloud */
+.cloud.large .fluff-one {
+    width: 110px;
+    height: 70px;
+    top: -30px;
+    left: 60px;
+}
+
+.cloud.large .fluff-two {
+    width: 90px;
+    height: 60px;
+    top: 50px;
+    left: 120px;
+}
+
+.cloud.large .fluff-three {
+    width: 100px;
+    height: 70px;
+    top: 5px;
+    left: -40px;
+}
+
+.cloud.large .fluff-four {
+    width: 95px;
+    height: 65px;
+    top: 15px;
+    left: 140px;
+}
+
+.cloud.large .fluff-five {
+    width: 85px;
+    height: 55px;
+    top: -20px;
+    left: 100px;
+}
+
+/* Keyframes for Animation */
+@keyframes move-small-cloud {
+    0% {
+        left: -120px;
+    }
+    100% {
+        left: 120vw; /* Move across the entire screen */
+    }
+}
+
+@keyframes move-large-cloud {
+    0% {
+        left: 100%;
+    }
+    100% {
+        left: -200px; /* Move off the left side of the screen */
+    }
+}

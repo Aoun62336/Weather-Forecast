@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorite Cities</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='favorites.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <div class="top-item">
+            <h2>Your Favorite Cities</h2>
+
+            {% if favorite_cities %}
+            <ul>
+                {% for city in favorite_cities %}
+                <div class="city-item">
+                    <p class="city-item-left">
+                        <a 
+                            href="{{ url_for('index', city=city) }}">
+                            {{ city | upper }}
+                         </a>
+                    </p>
+                    <form action="{{ url_for('delete_city', city=city) }}" method="post">
+                        <button class="city-item-right" type="submit">Remove</button>
+                    </form>
+                    </div>
+                {% endfor %}
+
+            </ul>
+            {% else %}
+            <p>No favorite cities yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="back-button">
+            <button><a href="{{ url_for('index') }}">Back to Home</a></button>
+        </div>
+    </div>
+</body>
+</html>

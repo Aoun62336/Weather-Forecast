@@ -1,0 +1,106 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    background-image: url('/static/favoritesCityBackImage.png');
+    background-size: cover;
+}
+
+h2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px 0;
+    padding: 5px;
+    background: linear-gradient(to right, #ff6b6b, #ffca28);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    font-size: 2.5rem;
+    font-weight: 900;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    font-size: 1.2rem;
+    margin: 10px 0;
+    color: white;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+p {
+    font-size: 1.5rem;
+    padding: 5px;
+    font-weight: 800;
+    background: linear-gradient(to right, #36d1dc, #5b86e5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    background: linear-gradient(to right, #36d1dc, #5b86e5);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    transition: background 0.5s ease, transform 0.5s ease; /* Add transition for both background and transform */
+}
+
+button:hover {
+    background: linear-gradient(to right, #2bb0ba, #4e75c9);
+    transform: scale(1.05); /* Slightly increase size on hover */
+}
+
+.city-item {
+    display: flex;
+    align-items: center;
+    max-width: 450px;
+    height: 100px;
+    margin: 15px auto;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    border-radius: 5px;
+    text-align: center;
+}
+
+.city-item-left {
+    width: 70%;
+    display: flex;
+    align-items: flex-start;
+    margin: auto 20px;
+    padding: 5px;
+}
+
+.city-item-right {
+    display: flex;
+    align-items: flex-end;
+    margin-right: 20px;
+}
+
+.back-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
